@@ -11,6 +11,7 @@ enum TokenType {
   STMT_TERMINATOR,
   RAW_STRING,
   BYTES_NUL,
+  C_CLAUSE,
 };
 
 void *tree_sitter_xo_external_scanner_create(void) { return NULL; }
@@ -34,8 +35,12 @@ static bool is_ident_char(int32_t c) {
 }
 
 // A line starting with one of these words continues the declaration above it (core 1.3).
-static bool continues_with_word(TSLexer *lexer) {
-  static const char *words[] = {"uses", "requires", "ensures", "invariant", "derive", "else", NULL};
+static const char *continue_words[] = {"uses", "requires", "ensures", "invariant", "derive", "else", NULL};
+// after a `use c` header or clause (the grammar marks the place with _c_clause, which the scanner never emits) a line
+// starting with a clause word continues the `use` line too (core 4.5)
+static const char *c_clause_words[] = {"uses", "fails", "nullable", "in", "as", NULL};
+
+static bool continues_with_word(TSLexer *lexer, const char **words) {
   char buf[16];
   int n = 0;
   while (is_ident_char(lexer->lookahead) && n < 15) {
@@ -54,7 +59,7 @@ static bool continues_with_word(TSLexer *lexer) {
   return false;
 }
 
-static bool scan_terminator(TSLexer *lexer, bool in_block) {
+static bool scan_terminator(TSLexer *lexer, bool in_block, bool c_clause) {
   bool saw_newline = false;
   for (;;) {
     int32_t c = lexer->lookahead;
@@ -131,7 +136,7 @@ lookahead:
     return lexer->lookahead != '>';
   }
   if (is_ident_char(c)) {
-    return !continues_with_word(lexer);
+    return !continues_with_word(lexer, c_clause ? c_clause_words : continue_words);
   }
   return true;
 }
@@ -214,7 +219,7 @@ bool tree_sitter_xo_external_scanner_scan(void *payload, TSLexer *lexer, const b
   }
   int32_t c = lexer->lookahead;
   if (term && (c == '\n' || c == 0 || c == '/')) {
-    return scan_terminator(lexer, in_block);
+    return scan_terminator(lexer, in_block, valid_symbols[C_CLAUSE]);
   }
   if (valid_symbols[RAW_STRING]) {
     while (c == '\n' || c == ' ' || c == '\t' || c == '\r') {

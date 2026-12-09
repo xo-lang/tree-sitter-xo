@@ -112,6 +112,11 @@
   "requires" "ensures" "invariant" "derive" "with" "bound" "seed" "link"
 ] @keyword
 
+; use c clauses (core 4.5)
+["fails" "nullable" "on"] @keyword
+(c_fails_clause condition: _ @constant.builtin)
+(c_fails_clause source: _ @constant.builtin)
+
 "fn" @keyword.function
 
 ["struct" "enum" "interface" "type"] @keyword.type

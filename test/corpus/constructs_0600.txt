@@ -1,0 +1,174 @@
+================================================================================
+use c clauses on the line and after it (core 4.5, decision 0748)
+================================================================================
+
+use c "proc.h" link "proc.c"
+  fails "proc_open" "proc_kill" on negative errno
+  fails "proc_flags" on value -1 last_error
+  fails "proc_status" on nonzero result
+  in "sysctl" 1 5
+  nullable "np_sum" 1
+  as proc uses ffi
+
+use c "zlib.h" link "z" fails "inflate" on zero errno uses none
+
+fn after() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (use_declaration
+    (string
+      (string_content))
+    (string
+      (string_content))
+    (c_fails_clause
+      (string
+        (string_content))
+      (string
+        (string_content)))
+    (c_fails_clause
+      (string
+        (string_content))
+      (int_literal))
+    (c_fails_clause
+      (string
+        (string_content)))
+    (c_in_clause
+      (string
+        (string_content))
+      (int_literal)
+      (int_literal))
+    (c_nullable_clause
+      (string
+        (string_content))
+      (int_literal))
+    (identifier)
+    (effect_list
+      (effect
+        (identifier))))
+  (use_declaration
+    (string
+      (string_content))
+    (string
+      (string_content))
+    (c_fails_clause
+      (string
+        (string_content))))
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block)))
+
+================================================================================
+a line starting with in or as after a statement is not a use c clause
+================================================================================
+
+use c "a.h"
+
+fn f(xs: List[Int]) {
+  for x in xs {
+    print(x)
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (use_declaration
+    (string
+      (string_content)))
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (qualified_type
+          (identifier)
+          (type_arguments
+            (qualified_type
+              (identifier))))))
+    (block
+      (for_statement
+        (identifier)
+        (identifier)
+        (block
+          (call_expression
+            (identifier)
+            (arguments
+              (argument
+                (identifier)))))))))
+
+================================================================================
+Float16, BFloat16 and View types, uses caller (core 2.1, 6.6)
+================================================================================
+
+fn warn(x: View[Float16], h: BFloat16) uses caller {
+  let s = CallSite.caller()
+  let f: Float16 = 1.5
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (qualified_type
+          (identifier)
+          (type_arguments
+            (qualified_type
+              (identifier)))))
+      (parameter
+        (identifier)
+        (qualified_type
+          (identifier))))
+    (uses_clause
+      (effect_list
+        (effect
+          (identifier))))
+    (block
+      (let_statement
+        (identifier)
+        (call_expression
+          (field_expression
+            (identifier)
+            (identifier))
+          (arguments)))
+      (let_statement
+        (identifier)
+        (qualified_type
+          (identifier))
+        (float_literal)))))
+
+================================================================================
+doc comment markers and deprecation directives (core 4.6, 10.7)
+================================================================================
+
+/// @shape x: [M, D]
+/// @kernel_call: matmul
+fn layer(x: Int) {}
+
+// xo:deprecated 0.57 use new_name
+pub fn old_name() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (doc_comment)
+  (doc_comment)
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (qualified_type
+          (identifier))))
+    (block))
+  (comment)
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block)))

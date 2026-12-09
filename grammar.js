@@ -128,7 +128,7 @@ module.exports = grammar({
 
   word: ($) => $.identifier,
 
-  externals: ($) => [$._terminator, $._stmt_terminator, $.raw_string, $._bytes_nul],
+  externals: ($) => [$._terminator, $._stmt_terminator, $.raw_string, $._bytes_nul, $._c_clause],
 
   extras: ($) => [/\s/, $.comment, $.doc_comment],
 
@@ -189,12 +189,26 @@ module.exports = grammar({
         'use',
         choice(
           seq('go', field('path', $._string)),
-          seq('c', field('header', $._string), repeat(seq('link', $._string))),
+          seq('c', field('header', $._string), repeat(choice(seq('link', $._string), seq(optional($._c_clause), choice($.c_fails_clause, $.c_in_clause, $.c_nullable_clause))))),
           field('path', $.import_path),
         ),
         optional(seq('as', field('alias', $.identifier))),
         optional(seq('uses', choice('none', $.effect_list))),
       ),
+
+    // use c clauses (core 4.5, decision 0748): fails "F"... on COND SOURCE,
+    // in "F"... N..., nullable "F"... N...
+    c_fails_clause: ($) =>
+      seq(
+        'fails',
+        repeat1(field('function', $.string)),
+        'on',
+        field('condition', choice('zero', 'negative', 'nonzero', seq('value', optional('-'), $.int_literal))),
+        field('source', choice('errno', 'last_error', 'result')),
+      ),
+    c_in_clause: ($) => seq('in', repeat1(field('function', $.string)), repeat1(field('position', $.int_literal))),
+    c_nullable_clause: ($) =>
+      seq('nullable', repeat1(field('function', $.string)), repeat1(field('position', $.int_literal))),
 
     import_path: () => /[A-Za-z0-9_.\-]+(\/[A-Za-z0-9_.\-]+)*/,
 

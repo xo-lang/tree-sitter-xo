@@ -1570,6 +1570,122 @@
     }
   },
   {
+    "type": "c_fails_clause",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "-",
+            "named": false
+          },
+          {
+            "type": "int_literal",
+            "named": true
+          },
+          {
+            "type": "negative",
+            "named": false
+          },
+          {
+            "type": "nonzero",
+            "named": false
+          },
+          {
+            "type": "value",
+            "named": false
+          },
+          {
+            "type": "zero",
+            "named": false
+          }
+        ]
+      },
+      "function": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "source": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "errno",
+            "named": false
+          },
+          {
+            "type": "last_error",
+            "named": false
+          },
+          {
+            "type": "result",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "c_in_clause",
+    "named": true,
+    "fields": {
+      "function": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "position": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "int_literal",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "c_nullable_clause",
+    "named": true,
+    "fields": {
+      "function": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "position": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "int_literal",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "call_expression",
     "named": true,
     "fields": {
@@ -13105,6 +13221,18 @@
       "required": false,
       "types": [
         {
+          "type": "c_fails_clause",
+          "named": true
+        },
+        {
+          "type": "c_in_clause",
+          "named": true
+        },
+        {
+          "type": "c_nullable_clause",
+          "named": true
+        },
+        {
           "type": "effect_list",
           "named": true
         },
@@ -14836,8 +14964,16 @@
     "named": false
   },
   {
+    "type": "errno",
+    "named": false
+  },
+  {
     "type": "escape_sequence",
     "named": true
+  },
+  {
+    "type": "fails",
+    "named": false
   },
   {
     "type": "false",
@@ -14900,6 +15036,10 @@
     "named": false
   },
   {
+    "type": "last_error",
+    "named": false
+  },
+  {
     "type": "let",
     "named": false
   },
@@ -14912,7 +15052,23 @@
     "named": false
   },
   {
+    "type": "negative",
+    "named": false
+  },
+  {
     "type": "none",
+    "named": false
+  },
+  {
+    "type": "nonzero",
+    "named": false
+  },
+  {
+    "type": "nullable",
+    "named": false
+  },
+  {
+    "type": "on",
     "named": false
   },
   {
@@ -14929,6 +15085,10 @@
   },
   {
     "type": "requires",
+    "named": false
+  },
+  {
+    "type": "result",
     "named": false
   },
   {
@@ -14984,6 +15144,10 @@
     "named": false
   },
   {
+    "type": "value",
+    "named": false
+  },
+  {
     "type": "var",
     "named": false
   },
@@ -14997,6 +15161,10 @@
   },
   {
     "type": "with",
+    "named": false
+  },
+  {
+    "type": "zero",
     "named": false
   },
   {
