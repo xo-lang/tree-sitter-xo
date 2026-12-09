@@ -1355,6 +1355,10 @@
                       {
                         "type": "STRING",
                         "value": ","
+                      },
+                      {
+                        "type": "STRING",
+                        "value": ";"
                       }
                     ]
                   },
@@ -1803,6 +1807,10 @@
                       {
                         "type": "STRING",
                         "value": ","
+                      },
+                      {
+                        "type": "STRING",
+                        "value": ";"
                       }
                     ]
                   },
@@ -2040,8 +2048,17 @@
                 "type": "CHOICE",
                 "members": [
                   {
-                    "type": "SYMBOL",
-                    "name": "_stmt_terminator"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_stmt_terminator"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": ";"
+                      }
+                    ]
                   },
                   {
                     "type": "BLANK"
@@ -5104,6 +5121,10 @@
                       {
                         "type": "STRING",
                         "value": ","
+                      },
+                      {
+                        "type": "STRING",
+                        "value": ";"
                       }
                     ]
                   },
@@ -5262,6 +5283,10 @@
                       {
                         "type": "STRING",
                         "value": ","
+                      },
+                      {
+                        "type": "STRING",
+                        "value": ";"
                       }
                     ]
                   },

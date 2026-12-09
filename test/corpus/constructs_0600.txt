@@ -172,3 +172,93 @@ pub fn old_name() {}
     (identifier)
     (parameters)
     (block)))
+
+================================================================================
+Arms, fields and variants separated by ; on one line (task #1838)
+================================================================================
+
+fn f(c: Int, r: Chan) {
+  match c { 0 => r.send(1); 1 => r.send(2); _ => r.send(3) }
+  select { v = r => g(v); after 1 => h() }
+}
+
+struct P { x: Int; y: Int }
+
+enum E { A; B }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (qualified_type
+          (identifier)))
+      (parameter
+        (identifier)
+        (qualified_type
+          (identifier))))
+    (block
+      (match_expression
+        (identifier)
+        (match_arm
+          (literal_pattern
+            (int_literal))
+          (call_expression
+            (field_expression
+              (identifier)
+              (identifier))
+            (arguments
+              (argument
+                (int_literal)))))
+        (match_arm
+          (literal_pattern
+            (int_literal))
+          (call_expression
+            (field_expression
+              (identifier)
+              (identifier))
+            (arguments
+              (argument
+                (int_literal)))))
+        (match_arm
+          (wildcard_pattern)
+          (call_expression
+            (field_expression
+              (identifier)
+              (identifier))
+            (arguments
+              (argument
+                (int_literal))))))
+      (select_expression
+        (select_arm
+          (identifier)
+          (identifier)
+          (call_expression
+            (identifier)
+            (arguments
+              (argument
+                (identifier)))))
+        (select_arm
+          (int_literal)
+          (call_expression
+            (identifier)
+            (arguments))))))
+  (struct_declaration
+    (identifier)
+    (field_declaration
+      (identifier)
+      (qualified_type
+        (identifier)))
+    (field_declaration
+      (identifier)
+      (qualified_type
+        (identifier))))
+  (enum_declaration
+    (identifier)
+    (variant
+      (identifier))
+    (variant
+      (identifier))))

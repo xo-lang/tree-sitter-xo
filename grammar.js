@@ -280,7 +280,7 @@ module.exports = grammar({
         field('name', $.identifier),
         optional(field('type_parameters', $.type_parameters)),
         '{',
-        repeat(seq($.field_declaration, optional(choice($._stmt_terminator, ',')))),
+        repeat(seq($.field_declaration, optional(choice($._stmt_terminator, ',', ';')))),
         '}',
         optional(seq('invariant', $._expr_ns)),
         optional($.derive_clause),
@@ -307,7 +307,7 @@ module.exports = grammar({
         optional(field('type_parameters', $.type_parameters)),
         optional(seq(':', field('repr', $._type))),
         '{',
-        repeat(seq($.variant, optional(choice($._stmt_terminator, ',')))),
+        repeat(seq($.variant, optional(choice($._stmt_terminator, ',', ';')))),
         '}',
         optional($.derive_clause),
       ),
@@ -327,7 +327,7 @@ module.exports = grammar({
         field('name', $.identifier),
         optional(field('type_parameters', $.type_parameters)),
         '{',
-        repeat(seq($.function_signature, optional($._stmt_terminator))),
+        repeat(seq($.function_signature, optional(choice($._stmt_terminator, ';')))),
         '}',
       ),
 
@@ -463,7 +463,7 @@ module.exports = grammar({
         'match',
         field('value', $._expr_ns),
         '{',
-        repeat(seq($.match_arm, optional(choice($._stmt_terminator, ',')))),
+        repeat(seq($.match_arm, optional(choice($._stmt_terminator, ',', ';')))),
         '}',
       ),
 
@@ -482,7 +482,7 @@ module.exports = grammar({
       seq(field('keyword', $.identifier), field('name', $.identifier), optional(seq($.identifier, field('timeout', $._expr_ns))), field('body', $.block)),
 
     select_expression: ($) =>
-      seq('select', '{', repeat(seq($.select_arm, optional(choice($._stmt_terminator, ',')))), '}'),
+      seq('select', '{', repeat(seq($.select_arm, optional(choice($._stmt_terminator, ',', ';')))), '}'),
 
     select_arm: ($) =>
       seq(
